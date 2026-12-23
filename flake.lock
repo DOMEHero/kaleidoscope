@@ -1,0 +1,80 @@
+{
+  "nodes": {
+    "core": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "./core",
+        "type": "path"
+      },
+      "original": {
+        "path": "./core",
+        "type": "path"
+      },
+      "parent": []
+    },
+    "grub-extension": {
+      "locked": {
+        "path": "./grub-extension",
+        "type": "path"
+      },
+      "original": {
+        "path": "./grub-extension",
+        "type": "path"
+      },
+      "parent": []
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797808816,
+        "narHash": "sha256-vJFigjmXHH8iHNqF5rExgZeRZktXNgyxaGLo+jFnY28=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "1fbe61b5b2777efca71359c92e61e1a638760997",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "core": "core",
+        "grub-extension": "grub-extension",
+        "nixpkgs": "nixpkgs",
+        "sddm-extension": "sddm-extension",
+        "vision": "vision"
+      }
+    },
+    "sddm-extension": {
+      "locked": {
+        "path": "./sddm-extension",
+        "type": "path"
+      },
+      "original": {
+        "path": "./sddm-extension",
+        "type": "path"
+      },
+      "parent": []
+    },
+    "vision": {
+      "locked": {
+        "path": "./vision",
+        "type": "path"
+      },
+      "original": {
+        "path": "./vision",
+        "type": "path"
+      },
+      "parent": []
+    }
+  },
+  "root": "root",
+  "version": 7
+}

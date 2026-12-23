@@ -1,0 +1,8 @@
+{
+  "include": "kaleidoscope.json",
+  "loader": {
+    "uuid": "8947-23EA",
+    "path": "/EFI/NixOS-boot/grubx64.efi"
+  },
+  "themes": []
+}

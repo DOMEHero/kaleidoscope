@@ -1,0 +1,6 @@
+{
+  "include": "kaleidoscope.json",
+  "themes": [
+    { "id": 4, "account": "demo", "grub": "complete-set/virtuaverse/grub/themes/virtuaverse", "sddm": "complete-set/virtuaverse/sddm" }
+  ]
+}

@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Snapshot only the local flake sources. The sibling repositories are
+# independent Git trees and the development assets span several gigabytes.
+set -euo pipefail
+config=${2:-${KALEIDOSCOPE_CONFIG:-}}
+if [[ -n $config ]]; then config=$(realpath "$config"); fi
+cd "$(dirname "$0")"
+stages=()
+snapshot=$(mktemp -d)
+trap 'rm -rf -- "$snapshot"' EXIT
+tar --exclude=.git --exclude=result --exclude='result-*' -cf - \
+    flake.nix flake.lock modules core grub-extension sddm-extension vision |
+    tar -xf - -C "$snapshot"
+target=${1:-core}
+case "$target" in
+  grub-source)
+    nix build --no-write-lock-file --no-link --print-out-paths "path:$snapshot#grub-source"
+    exit ;;
+  core|vision) ;;
+  grub-preview|grub-preview-no-camera|usb|usb-no-camera|nixos-usb|nixos-usb-no-camera|integration|host-build)
+    stages+=(grub)
+    ;;
+esac
+case "$target" in
+  core|vision|grub-preview|grub-preview-no-camera|usb|usb-no-camera|nixos-usb|nixos-usb-no-camera) ;;
+  sddm-preview|sddm-theme|integration|host-build)
+    stages+=(sddm)
+    ;;
+  *) echo "Usage: ./build-local [core|vision|grub-source|sddm-preview|sddm-theme|grub-preview[-no-camera]|usb[-no-camera]|nixos-usb[-no-camera]|integration|host-build] [catalog.json]" >&2; exit 2 ;;
+esac
+if (( ${#stages[@]} )); then
+  case "$target" in
+    *preview*)
+      default=kaleidoscope.json
+      if [[ -d complete-set/virtuaverse ]]; then default=preview.json; fi ;;
+    nixos-usb*|host-build) default=asus.json ;;
+    *) default=kaleidoscope.json ;;
+  esac
+  python3 prepare.py "${config:-$default}" "$snapshot" "${stages[@]}"
+fi
+if [ "$target" = host-build ]; then
+  export KS_SNAPSHOT="$snapshot"
+  nix build --offline --impure --no-link --print-out-paths --expr '
+    let
+      ks = builtins.getFlake ("path:" + builtins.getEnv "KS_SNAPSHOT");
+      system = (builtins.getFlake "git+file:///etc/nixos").nixosConfigurations.asus-laptop;
+      extended = system.extendModules { modules = [
+        ks.nixosModules.default
+        { services.kaleidoscope = { enable = true; stateVolumeUUID = "4B41-4C35"; }; }
+      ]; };
+      cfg = extended.config;
+    in extended.pkgs.linkFarm "kaleidoscope-asus-laptop" {
+      integration = cfg.system.build.kaleidoscope;
+      usb = cfg.system.build.kaleidoscopeUSB;
+      sddmConfig = cfg.environment.etc."sddm.conf.d/00-nixos.conf".source;
+      stateUnit = cfg.systemd.units."kaleidoscope-state.service".unit;
+      rules = extended.pkgs.writeText "kaleidoscope-host.rules" cfg.services.udev.extraRules;
+    }'
+  exit
+fi
+nix build --offline --no-write-lock-file --no-link --print-out-paths "path:$snapshot#$target"

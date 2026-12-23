@@ -1,0 +1,9 @@
+{
+  "themes": [
+    { "id": 1, "grub": ".grub-themes/space-isolation/1920x1080" },
+    { "id": 2, "grub": ".grub-themes/minegrub-theme/minegrub" },
+    { "id": 3, "grub": ".grub-themes/sleek--themes/Sleek theme-dark/sleek" },
+    { "id": 101, "sddm": ".sddm-themes/sddm-astronaut-theme", "adapter": "Astronaut" },
+    { "id": 102, "sddm": ".sddm-themes/sddm-theme-minesddm/minesddm", "adapter": "MineSDDM" }
+  ]
+}

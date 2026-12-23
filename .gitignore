@@ -1,0 +1,14 @@
+# Local repositories and asset collections
+/core/
+/grub-extension/
+/sddm-extension/
+/vision/
+/grub/
+/sddm/
+/grub-themes/
+/sddm-themes/
+/complete-set/
+/result
+/result-*
+/.grub-themes/
+/.sddm-themes/
